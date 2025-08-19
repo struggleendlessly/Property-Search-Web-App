@@ -27,9 +27,9 @@ const PropertySearch: React.FC = () => {
     
     // Validate filters
     const validation = validateSearchFilters(newFilters);
-    setValidationErrors(validation.errors);
+    setValidationErrors(validation?.errors || []);
     
-    if (validation.isValid) {
+    if (validation?.isValid) {
       debouncedSearch(newFilters);
     }
   };
@@ -38,9 +38,9 @@ const PropertySearch: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const validation = validateSearchFilters(filters);
-    setValidationErrors(validation.errors);
+    setValidationErrors(validation?.errors || []);
     
-    if (validation.isValid) {
+    if (validation?.isValid) {
       searchProperties(filters);
     }
   };

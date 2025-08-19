@@ -51,23 +51,29 @@ export const propertiesApi = {
   getProperties: async (filters?: PropertyFilters) => {
     const params = new URLSearchParams();
     if (filters?.type) params.append('type', filters.type);
-    if (filters?.min_price) params.append('min_price', filters.min_price.toString());
-    if (filters?.max_price) params.append('max_price', filters.max_price.toString());
+    if (filters?.min_price !== undefined) params.append('min_price', String(filters.min_price));
+    if (filters?.max_price !== undefined) params.append('max_price', String(filters.max_price));
     
-    const response = await api.get(`/api/properties?${params.toString()}`);
-    return response.data;
+    const qs = params.toString();
+    const url = qs ? `/api/properties?${qs}` : '/api/properties';
+    const response = await api.get(url);
+
+    // Normalize: support array or paginated object { items, total, ... }
+    const data = response.data;
+    const items = Array.isArray(data) ? data : (data?.items ?? []);
+    return items as Property[];
   },
 
   // Get a single property by ID
   getProperty: async (id: string) => {
     const response = await api.get(`/api/properties/${id}`);
-    return response.data;
+    return response.data as Property;
   },
 
   // Create a new property
   createProperty: async (property: Property) => {
     const response = await api.post('/api/properties', property);
-    return response.data;
+    return response.data as Property;
   },
 };
 
@@ -78,10 +84,12 @@ export const spacesApi = {
     const params = new URLSearchParams();
     if (filters?.property_id) params.append('property_id', filters.property_id);
     if (filters?.type) params.append('type', filters.type);
-    if (filters?.min_size) params.append('min_size', filters.min_size.toString());
+    if (filters?.min_size !== undefined) params.append('min_size', String(filters.min_size));
     
-    const response = await api.get(`/api/spaces?${params.toString()}`);
-    return response.data;
+    const qs = params.toString();
+    const url = qs ? `/api/spaces?${qs}` : '/api/spaces';
+    const response = await api.get(url);
+    return response.data as Space[];
   },
 };
 
@@ -90,22 +98,22 @@ export const statsApi = {
   // Get property statistics
   getPropertyStats: async () => {
     try {
-      // This would be a new endpoint you'd need to implement on the backend
-      // For now, we'll calculate stats from the properties endpoint
+      // Calculate stats from the properties endpoint (normalized)
       const properties = await propertiesApi.getProperties();
       
       const totalProperties = properties.length;
       const averagePrice = properties.length > 0 
-        ? properties.reduce((sum, p) => sum + p.price, 0) / properties.length 
+        ? properties.reduce((sum, p) => sum + (p.price ?? 0), 0) / properties.length 
         : 0;
       
       const allSpaces = properties.flatMap(p => p.spaces || []);
       const averageSpaceSize = allSpaces.length > 0 
-        ? allSpaces.reduce((sum, s) => sum + s.size, 0) / allSpaces.length 
+        ? allSpaces.reduce((sum, s) => sum + (s.size ?? 0), 0) / allSpaces.length 
         : 0;
       
       const propertyTypes = properties.reduce((acc, p) => {
-        acc[p.type] = (acc[p.type] || 0) + 1;
+        const key = (p.type || 'unknown').toLowerCase();
+        acc[key] = (acc[key] || 0) + 1;
         return acc;
       }, {} as { [key: string]: number });
       
@@ -114,7 +122,7 @@ export const statsApi = {
         averagePrice: Math.round(averagePrice),
         averageSpaceSize: Math.round(averageSpaceSize * 10) / 10,
         propertyTypes,
-      };
+      } as PropertyStats;
     } catch (error) {
       console.error('Error calculating stats:', error);
       return {
@@ -122,7 +130,7 @@ export const statsApi = {
         averagePrice: 0,
         averageSpaceSize: 0,
         propertyTypes: {},
-      };
+      } as PropertyStats;
     }
   },
 };

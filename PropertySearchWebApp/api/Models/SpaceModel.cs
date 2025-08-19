@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
+using System.Text.Json.Serialization;
+
 namespace api.Models
 {
     [Index(nameof(size))]
@@ -12,6 +14,7 @@ namespace api.Models
         public int size { get; set; }
 
         public int PropertyId { get; set; }
+        [JsonIgnore]
         public virtual PropertyModel Property { get; set; }
     }
 }

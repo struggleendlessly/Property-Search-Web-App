@@ -7,13 +7,18 @@ interface PropertyCardProps {
 }
 
 const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
+  // Add defensive checks
+  if (!property) {
+    return null;
+  }
+
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
-    }).format(price);
+    }).format(price || 0);
   };
 
   const getPropertyTypeColor = (type: string) => {
@@ -23,14 +28,14 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
       condo: 'bg-purple-100 text-purple-800',
       land: 'bg-yellow-100 text-yellow-800',
     };
-    return colors[type.toLowerCase()] || 'bg-gray-100 text-gray-800';
+    return colors[type?.toLowerCase()] || 'bg-gray-100 text-gray-800';
   };
 
   return (
     <div className="card hover:shadow-lg transition-shadow duration-200">
       <div className="flex justify-between items-start mb-3">
         <span className={`px-2 py-1 text-xs font-medium rounded-full ${getPropertyTypeColor(property.type)}`}>
-          {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
+          {property.type?.charAt(0).toUpperCase() + property.type?.slice(1) || 'Unknown'}
         </span>
         <div className="text-right">
           <div className="text-lg font-bold text-primary-600">
@@ -40,11 +45,11 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
       </div>
       
       <h3 className="text-lg font-semibold text-gray-800 mb-2 line-clamp-2">
-        {property.address}
+        {property.address || 'No address provided'}
       </h3>
       
       <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-        {property.description}
+        {property.description || 'No description available'}
       </p>
       
       {property.spaces && property.spaces.length > 0 && (
