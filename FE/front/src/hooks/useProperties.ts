@@ -15,14 +15,24 @@ export const useProperties = (): UsePropertiesReturn => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const coerceToArray = (data: unknown): Property[] => {
+    if (Array.isArray(data)) return data as Property[];
+    if (data && typeof data === 'object' && 'items' in (data as any)) {
+      const items = (data as any).items;
+      return Array.isArray(items) ? (items as Property[]) : [];
+    }
+    return [];
+  };
+
   const searchProperties = useCallback(async (filters: PropertyFilters) => {
     setLoading(true);
     setError(null);
     try {
       const data = await propertiesApi.getProperties(filters);
-      setProperties(data);
+      setProperties(coerceToArray(data));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
+      setProperties([]);
     } finally {
       setLoading(false);
     }

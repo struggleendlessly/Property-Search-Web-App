@@ -199,7 +199,7 @@ const PropertySearch: React.FC = () => {
       {/* Results */}
       {!loading && !error && (
         <>
-          {properties.length === 0 ? (
+          {(!Array.isArray(properties) || properties.length === 0) ? (
             <div className="text-center py-12">
               <p className="text-gray-500 text-lg">No properties found matching your criteria.</p>
               <p className="text-gray-400 text-sm mt-2">Try adjusting your filters or search again.</p>
@@ -207,7 +207,7 @@ const PropertySearch: React.FC = () => {
           ) : (
             <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
               {properties.map((property) => (
-                <PropertyCard key={property.id} property={property} />
+                <PropertyCard key={String(property.id)} property={property} />
               ))}
             </div>
           )}
