@@ -1,0 +1,2 @@
+seed the db with 5 properties and 2-5 spaces for each property. type: String (e.g., "house", "apartment", "condo").
+
