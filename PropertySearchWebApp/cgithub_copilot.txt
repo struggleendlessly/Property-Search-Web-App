@@ -1,2 +1,7 @@
-seed the db with 5 properties and 2-5 spaces for each property. type: String (e.g., "house", "apartment", "condo").
+﻿seed the db with 5 properties and 2-5 spaces for each property. type: String (e.g., "house", "apartment", "condo").
 
+
+GET /properties: List properties with filters (type, min_price, max_price); include nested spaces. 
+GET /properties/:id: Single property with spaces. 
+POST /properties: Create property (optionally with spaces); validate inputs. 
+GET /spaces: List spaces with filters (property_id, type, min_size). 

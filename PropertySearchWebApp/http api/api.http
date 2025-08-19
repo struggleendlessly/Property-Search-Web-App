@@ -1,0 +1,41 @@
+### List properties with filters (type, min_price, max_price); includes nested spaces
+GET http://localhost:5000/api/properties?type=house&min_price=200000&max_price=400000
+Accept: application/json
+
+###
+
+### Get a single property with spaces
+GET https://localhost:7034/api/properties/1
+Accept: application/json
+
+###
+
+### Create a property (optionally with spaces)
+POST http://localhost:5000/api/properties
+Content-Type: application/json
+Accept: application/json
+
+{
+  "address": "999 New St",
+  "type": "condo",
+  "description": "Brand new condo",
+  "price": 500000,
+  "spaces": [
+    {
+      "type": "bedroom",
+      "description": "Master suite",
+      "size": 25
+    },
+    {
+      "type": "kitchen",
+      "description": "Modern kitchen",
+      "size": 15
+    }
+  ]
+}
+
+###
+
+### List spaces with filters (property_id, type, min_size)
+GET http://localhost:5000/api/spaces?property_id=1&type=bedroom&min_size=10
+Accept: application/json

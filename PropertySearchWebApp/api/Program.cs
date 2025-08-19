@@ -1,3 +1,4 @@
+using api.Endpoints;
 using api.Models;
 
 using Microsoft.EntityFrameworkCore;
@@ -54,6 +55,9 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+PropertyEndpoint.MapEndpoints(app);
+SpaceEndpoint.MapEndpoints(app);
 
 app.Run();
 
