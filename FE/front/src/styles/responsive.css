@@ -1,0 +1,60 @@
+html
+/* Responsive styles for the property search web application */
+
+@media (max-width: 1200px) {
+  .App-header {
+    font-size: 1.5rem;
+  }
+
+  .App-link {
+    font-size: 1rem;
+  }
+
+  .PropertySearch {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .PropertyDetail {
+    padding: 1rem;
+  }
+
+  .PropertyForm {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .App-header {
+    font-size: 1.2rem;
+  }
+
+  .PropertySearch input,
+  .PropertyForm input {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .PropertyDetail {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .App-header {
+    font-size: 1rem;
+  }
+
+  .PropertySearch {
+    padding: 0.5rem;
+  }
+
+  .PropertyDetail {
+    font-size: 0.8rem;
+  }
+
+  .PropertyForm button {
+    padding: 0.5rem;
+  }
+}
